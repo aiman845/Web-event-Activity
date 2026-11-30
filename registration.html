@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration - SMIU Events Portal</title>
+  <meta name="description" content="Register for university competitions, workshops, and sports galas at Sindh Madressatul Islam University.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <header>
+    <div class="top-notice-bar">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <i class="bi bi-info-circle-fill text-warning me-2"></i>
+          <span>Please enter accurate student credentials to generate your university event entry pass.</span>
+        </div>
+        <div class="d-none d-md-flex align-items-center gap-3">
+          <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> Main Campus, Karachi</span>
+          <span><i class="bi bi-telephone-fill text-warning me-1"></i> +92 (21) 9921-7501</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg smiu-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <div class="navbar-brand-badge">S</div>
+          <div>
+            <span>SMIU Events</span>
+            <span class="navbar-brand-subtitle">Student Affairs Portal</span>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#smiuNavbarNav" aria-controls="smiuNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="smiuNavbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="societies.html">Societies</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="registration.html">Register</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <a href="events.html" class="btn btn-secondary-custom btn-sm">
+                <i class="bi bi-compass-fill"></i> Explore Events
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Header Banner -->
+    <section class="py-5" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-light)); color: #ffffff;">
+      <div class="container text-center py-2">
+        <span class="badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold text-uppercase mb-2">Official Enrollment</span>
+        <h1 class="display-5 fw-bold mb-2">Event Registration Portal</h1>
+        <p class="lead text-light mx-auto mb-0" style="max-width: 650px;">
+          Complete the official registration form below to secure your seat for upcoming campus symposia, hackathons, and activities.
+        </p>
+      </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="py-5">
+      <div class="container" style="max-width: 900px;">
+
+        <!-- Success Confirmation Container (Rendered dynamically by form.js upon valid submit) -->
+        <div id="registrationConfirmation" class="d-none mb-5"></div>
+
+        <!-- Main Registration Form Card -->
+        <div class="form-card" id="registrationFormCard">
+          <div class="border-bottom pb-3 mb-4">
+            <h2 class="h4 fw-bold text-primary mb-1">Student & Event Details</h2>
+            <p class="text-muted small mb-0">Fields marked with an asterisk (<span class="text-danger">*</span>) are mandatory.</p>
+          </div>
+
+          <form id="eventRegistrationForm" novalidate>
+            <!-- 1. Full Name & University Roll Number (Grid Row) -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="regFullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted"><i class="bi bi-person"></i></span>
+                  <input type="text" class="form-control" id="regFullName" name="fullName" placeholder="e.g. Muhammad Ali" required minlength="3">
+                </div>
+                <div class="invalid-feedback">Please enter your legal full name (minimum 3 alphabetic characters).</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="regRollNumber" class="form-label">University Roll Number <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted"><i class="bi bi-card-text"></i></span>
+                  <input type="text" class="form-control" id="regRollNumber" name="rollNumber" placeholder="e.g. BSE-23S-088" required>
+                </div>
+                <div class="invalid-feedback">Please enter a valid SMIU roll number format (e.g. BSE-23S-088).</div>
+              </div>
+            </div>
+
+            <!-- 2. SMIU Email & Phone Number (Grid Row) -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="regEmail" class="form-label">SMIU Email Address <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="regEmail" name="email" placeholder="student@smiu.edu.pk" required>
+                </div>
+                <div class="invalid-feedback">Please provide a valid email address (e.g. student@smiu.edu.pk).</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="regPhone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted"><i class="bi bi-telephone"></i></span>
+                  <input type="tel" class="form-control" id="regPhone" name="phone" placeholder="e.g. 03001234567" required>
+                </div>
+                <div class="invalid-feedback">Please provide a valid Pakistani telephone number (e.g. 03001234567).</div>
+              </div>
+            </div>
+
+            <!-- 3. Department & Event Selection Dropdown (Grid Row) -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="regDepartment" class="form-label">Academic Department <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted"><i class="bi bi-mortarboard"></i></span>
+                  <select class="form-select" id="regDepartment" name="department" required>
+                    <option value="" selected disabled>Choose your department...</option>
+                    <option value="Department of Software Engineering">Department of Software Engineering</option>
+                    <option value="Department of Computer Science">Department of Computer Science</option>
+                    <option value="Department of Artificial Intelligence">Department of Artificial Intelligence & Data Science</option>
+                    <option value="Department of Business Administration">Department of Business Administration (BBA)</option>
+                    <option value="Department of Media & Communication Studies">Department of Media & Communication Studies</option>
+                    <option value="Department of Environmental Science">Department of Environmental Science</option>
+                    <option value="Department of English">Department of English Linguistics & Literature</option>
+                  </select>
+                </div>
+                <div class="invalid-feedback">Please select your academic department.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="eventSelect" class="form-label">Select Event <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted"><i class="bi bi-calendar-check"></i></span>
+                  <select class="form-select" id="eventSelect" name="eventSelect" required>
+                    <option value="" selected disabled>Choose an event to register for...</option>
+                    <option value="1">1. SMIU CodeStorm Hackathon 2026 (Dec 18, 2026)</option>
+                    <option value="2">2. AI & Generative Deep Learning Summit (Dec 22, 2026)</option>
+                    <option value="3">3. Annual Inter-Department Futsal Tournament (Dec 28, 2026)</option>
+                    <option value="4">4. All-Pakistan Bilingual Declamation Contest (Jan 05, 2027)</option>
+                    <option value="5">5. SMIU Spring Cultural & Heritage Festival (Jan 12, 2027)</option>
+                    <option value="6">6. CyberShield CTF: Digital Forensics Challenge (Jan 18, 2027)</option>
+                    <option value="7">7. Young Entrepreneurs Seed Pitch Gala (Jan 24, 2027)</option>
+                    <option value="8">8. RoboWars: Autonomous Robotics Challenge (Jan 30, 2027)</option>
+                    <option value="9">9. Table Tennis & Badminton Open Championship (Feb 05, 2027)</option>
+                    <option value="10">10. Visual Arts & Photography Showcase (Feb 10, 2027)</option>
+                    <option value="11">11. Cloud Computing & DevOps Workshop (Feb 16, 2027)</option>
+                    <option value="12">12. Annual Career Fair & Corporate Connect 2027 (Feb 25, 2027)</option>
+                  </select>
+                </div>
+                <div class="invalid-feedback">Please choose the event you wish to attend.</div>
+              </div>
+            </div>
+
+            <!-- 4. Academic Year / Semester (Radio Buttons) -->
+            <div class="mb-4">
+              <label class="form-label d-block">Academic Year / Current Standing <span class="text-danger">*</span></label>
+              <div class="d-flex flex-wrap gap-4 pt-1">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="academicYear" id="year1" value="1st Year (Semester 1-2)" required>
+                  <label class="form-check-label" for="year1">1st Year (Freshman)</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="academicYear" id="year2" value="2nd Year (Semester 3-4)">
+                  <label class="form-check-label" for="year2">2nd Year (Sophomore)</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="academicYear" id="year3" value="3rd Year (Semester 5-6)">
+                  <label class="form-check-label" for="year3">3rd Year (Junior)</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="academicYear" id="year4" value="4th Year (Semester 7-8)">
+                  <label class="form-check-label" for="year4">4th Year (Senior / Final)</label>
+                </div>
+              </div>
+              <div id="academicYearFeedback" class="text-danger small mt-1" style="display: none;">
+                Please select your current academic year.
+              </div>
+            </div>
+
+            <!-- 5. Areas of Interest (Checkboxes) -->
+            <div class="mb-4">
+              <label class="form-label d-block">Areas of Interest (Select all that apply) <span class="text-danger">*</span></label>
+              <div class="row g-2 pt-1">
+                <div class="col-sm-6 col-md-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intCoding" value="Competitive Coding & AI">
+                    <label class="form-check-label" for="intCoding">Coding & AI Sprints</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intDebate" value="Public Speaking & Debates">
+                    <label class="form-check-label" for="intDebate">Public Speaking & Debates</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intSports" value="Athletics & Sports">
+                    <label class="form-check-label" for="intSports">Athletics & Sports</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intArts" value="Arts, Media & Photography">
+                    <label class="form-check-label" for="intArts">Arts & Photography</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intDevops" value="DevOps & Cloud Systems">
+                    <label class="form-check-label" for="intDevops">DevOps & Cloud Systems</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intStartups" value="Startups & Pitching">
+                    <label class="form-check-label" for="intStartups">Startups & Entrepreneurship</label>
+                  </div>
+                </div>
+              </div>
+              <div id="interestFeedback" class="text-danger small mt-1" style="display: none;">
+                Please select at least one area of interest.
+              </div>
+            </div>
+
+            <!-- 6. Additional Message / Expectations (Textarea) -->
+            <div class="mb-4">
+              <label for="regMessage" class="form-label">Additional Message / Special Requirements (Optional)</label>
+              <textarea class="form-control" id="regMessage" name="additionalMessage" rows="3" placeholder="Tell us if you have any questions, dietary preferences, or accessibility needs..."></textarea>
+            </div>
+
+            <!-- 7. Terms & Conditions (Checkbox) -->
+            <div class="mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="regTerms" name="terms" required>
+                <label class="form-check-label text-secondary small" for="regTerms">
+                  I confirm that all details provided are true and accurate. I agree to abide by the Sindh Madressatul Islam University Student Code of Conduct and event regulations. <span class="text-danger">*</span>
+                </label>
+                <div class="invalid-feedback">You must agree to the university regulations before proceeding.</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-2 border-top">
+              <button type="reset" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Form
+              </button>
+              <button type="submit" class="btn btn-primary-custom px-4 py-2">
+                <i class="bi bi-check-circle-fill me-1"></i> Submit Registration
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Consistent Footer -->
+  <footer class="smiu-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+            <div class="navbar-brand-badge" style="width: 36px; height: 36px; font-size: 1rem;">S</div>
+            <span>SMIU Events Portal</span>
+          </div>
+          <p class="footer-desc">
+            The central digital hub for event discovery, student societies, and academic symposia at Sindh Madressatul Islam University, Karachi.
+          </p>
+          <div class="social-links">
+            <a href="https://facebook.com" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://twitter.com" class="social-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://linkedin.com" class="social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://instagram.com" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-chevron-right"></i> Home</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> All Events</a></li>
+            <li><a href="societies.html"><i class="bi bi-chevron-right"></i> Student Societies</a></li>
+            <li><a href="registration.html"><i class="bi bi-chevron-right"></i> Event Registration</a></li>
+            <li><a href="contact.html"><i class="bi bi-chevron-right"></i> Contact Office</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Event Categories</h4>
+          <ul class="footer-links">
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Technology & AI</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Academic Symposia</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Sports Galas</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Cultural & Arts</a></li>
+            <li><a href="events.html"><i class="bi bi-chevron-right"></i> Professional Workshops</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Student Affairs</h4>
+          <div class="footer-contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Main Campus, Aiwan-e-Tijarat Road, Karachi-74000, Pakistan</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <span>studentaffairs@smiu.edu.pk</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <span>+92 (21) 9921-7501-3 (Ext. 118)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center">
+        <p class="mb-0">
+          &copy; <span id="currentYear">2026</span> SMIU Events Portal. Developed by Department of Software Engineering Students.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top">
+    <i class="bi bi-chevron-up"></i>
+  </button>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
