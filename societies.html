@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SMIU Events Portal — discover university events and societies.">
+<title>Societies | SMIU Events Portal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="societies">
+<header id="siteHeader"></header>
+<main>
+<section class="page-hero"><div class="container"><div class="section-kicker text-warning">Find your community</div><h1>Student Societies</h1><p>Meet people, develop skills and contribute to campus activities through student-led societies.</p></div></section>
+<section class="section-pad"><div class="container"><div class="alert alert-info" role="alert"><i class="bi bi-info-circle me-2"></i>Society membership registration is demonstrated locally; no data is sent to a server.</div><div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" id="societyGrid"></div></div></section>
+<div class="modal fade" id="societyModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="societyModalTitle">Join Society</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div id="societyMessage" class="d-none" role="alert"></div><form id="societyForm" novalidate><input type="hidden" id="selectedSociety"><div class="mb-3"><label class="form-label" for="societyStudent">Student name *</label><input id="societyStudent" class="form-control" required></div><div class="mb-3"><label class="form-label" for="societyEmail">Email *</label><input id="societyEmail" type="email" class="form-control" required></div><div class="mb-3"><label class="form-label" for="societyRoll">Roll number *</label><input id="societyRoll" class="form-control" required></div><button class="btn btn-primary w-100">Submit membership request</button></form></div></div></div></div>
+<script>document.addEventListener("DOMContentLoaded",()=>{document.getElementById("societyGrid").innerHTML=SOCIETIES.map(s=>`<div class="col"><article class="card society-card"><img src="${s[3]}" alt="${s[0]} society"><div class="card-body"><div class="d-flex justify-content-between align-items-center mb-2"><span class="badge badge-category">${s[1]}</span><span class="badge text-bg-light">${s[4]} members</span></div><h2 class="h5 fw-bold">${s[0]}</h2><p class="muted">${s[2]}</p><button class="btn btn-outline-primary w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#societyModal" data-society="${s[0]}">Join Society</button></div></article></div>`).join("");});</script>
+</main>
+<div id="siteFooter"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script><script src="js/main.js"></script><script src="js/forms.js"></script>
+</body></html>
